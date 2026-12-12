@@ -297,8 +297,8 @@ main {
 
 .liste-puces {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 28px;
+  grid-template-columns: 1fr;
+  gap: 6px;
 }
 
 blockquote {
@@ -449,7 +449,13 @@ blockquote cite {
 .liens-projet {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px;
   margin-top: auto;
+}
+
+.liens-projet .bouton {
+  flex: 1 1 140px;
+  margin: 0;
 }
 
 .formulaire-contact {
@@ -577,11 +583,67 @@ footer {
   .contact-grille {
     grid-template-columns: 1fr;
   }
+
+  .services-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grille {
+    grid-template-columns: 1fr;
+  }
+
+  .formulaire-contact {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .champ-large,
+  .bouton-formulaire {
+    grid-column: auto;
+  }
 }
 
 @media (max-width: 560px) {
   .site-header {
-    padding: 16px 14px 42px;
+    padding: 16px 14px 36px;
+  }
+
+  .bandeau {
+    margin-bottom: 26px;
+  }
+
+  .hero {
+    min-height: 0;
+    gap: 24px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+    letter-spacing: -0.04em;
+  }
+
+  .hero h2 {
+    font-size: clamp(1.05rem, 4.8vw, 1.3rem);
+  }
+
+  .photo-profil img {
+    width: 210px;
+    height: 250px;
+  }
+
+  .hero-actions {
+    max-width: 320px;
+    margin: 18px auto 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .hero-actions .bouton {
+    width: 100%;
+    margin: 0;
   }
 
   nav {
@@ -599,28 +661,14 @@ footer {
     padding: 32px 0;
   }
 
-  .grille,
-  .interets {
-    grid-template-columns: 1fr;
-  }
-
-  .liste-puces {
+  .interets,
+  .services-grille {
     grid-template-columns: 1fr;
   }
 
   .section {
     padding: 22px 18px;
     border-radius: 14px;
-  }
-
-  .formulaire-contact {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .champ-large,
-  .bouton-formulaire {
-    grid-column: auto;
   }
 
   .carte {
@@ -806,7 +854,7 @@ footer {
   white-space: nowrap;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 850px) {
   .pied-contenu {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 24px;
